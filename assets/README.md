@@ -14,7 +14,10 @@ If you later generate transparent 2D sprites or UI with Nano Banana 3, keep the 
 | `sprites/ball.png` | 48×32 | Match ball |
 | `sprites/shadow.png` | 64×24 | Soft ground shadow |
 | `sprites/posts.png` | 64×96 | Goal posts |
-| `ui/icon.png` | 256×256 | App icon |
+| `ui/icon.png` | 256×256 | App icon (generated from the store master) |
+| `store/ios_app_store_icon_1024.png` | 1024×1024 RGB, no alpha | App Store master icon |
+| `store/android_play_icon_512.png` | 512×512 | Google Play icon |
+| `store/google_play_feature_graphic_1024x500.png` | 1024×500 RGB | Play feature graphic |
 | `ui/panel.png` / `ui/button.png` | UI chrome | Optional replacements |
 | `crests/crest_*.png` | 128×128 | shield, circle, chevron, star |
 
@@ -24,6 +27,12 @@ Regenerate the built-in set with:
 
 ```bash
 python3 tools/generate_assets.py
+```
+
+After editing `assets/store/ios_app_store_icon_1024.png`, regenerate every store size:
+
+```bash
+python3 tools/generate_icons.py
 ```
 
 Do not import real club crests, athlete likenesses, or trademarked marks.
