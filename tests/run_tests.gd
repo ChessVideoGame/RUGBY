@@ -120,6 +120,7 @@ func _test_roster_and_ip() -> void:
 		"res://scripts/main_menu.gd",
 		"res://scripts/hud.gd",
 		"res://docs/GDD_RUGBY_RIVALS.md",
+		"res://docs/STORE_LISTING_APPLE_AND_GOOGLE.md",
 		"res://README.md",
 	]
 	for path in scan_paths:

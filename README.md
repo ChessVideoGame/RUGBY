@@ -21,6 +21,22 @@ godot --path .
 godot --headless --path . --script tests/run_tests.gd
 ```
 
+## Store packaging (internal)
+
+Export presets, icons, privacy policy, listing copy, and Mac upload steps:
+
+- `export_presets.cfg`
+- `assets/store/`
+- `docs/RELEASE_CHECKLIST.md`
+- `docs/STORE_LISTING_APPLE_AND_GOOGLE.md`
+- `docs/PRIVACY_POLICY.md`
+
+Regenerate icon sizes after editing the 1024 master:
+
+```bash
+python3 tools/generate_icons.py
+```
+
 ## Guardrail
 
 Internal/draft only. Do not publish, submit, or deploy without explicit owner OK.

@@ -324,7 +324,12 @@ def main() -> None:
     save(draw_ball(), SPRITES / "ball.png")
     save(draw_shadow(), SPRITES / "shadow.png")
     save(draw_posts(), SPRITES / "posts.png")
-    save(draw_icon(), UI / "icon.png")
+    store_master = ROOT / "assets" / "store" / "ios_app_store_icon_1024.png"
+    if store_master.exists():
+        Image.open(store_master).convert("RGBA").resize((256, 256), Image.Resampling.LANCZOS).save(UI / "icon.png", "PNG")
+        print(f"wrote {UI.relative_to(ROOT) / 'icon.png'} from store master")
+    else:
+        save(draw_icon(), UI / "icon.png")
     save(draw_panel(), UI / "panel.png")
     save(draw_button(), UI / "button.png")
     for style in ("shield", "circle", "chevron", "star"):
