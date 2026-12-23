@@ -31,9 +31,9 @@ func _build() -> void:
 	scroll.add_child(col)
 
 	var title := Label.new()
-	title.text = "RUGBY RIVALS"
+	title.text = "RUGBY RAGE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_font_size_override("font_size", 48)
 	title.add_theme_color_override("font_color", Color(0.93, 0.96, 0.9))
 	col.add_child(title)
 
@@ -78,7 +78,7 @@ func _build() -> void:
 	col.add_child(_btn("Mute / Unmute", _on_mute))
 
 	var foot := Label.new()
-	foot.text = "Internal draft  ·  Silver Curve Games / AiBlockchain"
+	foot.text = "Offline  ·  No ads  ·  No accounts"
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foot.add_theme_font_size_override("font_size", 12)
 	foot.add_theme_color_override("font_color", Color(0.65, 0.72, 0.68))

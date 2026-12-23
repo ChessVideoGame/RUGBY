@@ -1,7 +1,7 @@
 class_name AIController
 extends RefCounted
 
-## Full AI club: play calls, attack, defence, set-piece timing, phase adaptation.
+## Computer-controlled club: play calls, attack, defence, set-piece timing, phase adaptation.
 
 var team: String = "away"
 var aggression: float = 0.55

@@ -21,6 +21,8 @@ const FORBIDDEN_TERMS := [
 	"Olympic", "NFL", "UFC", "Octagon", "Six Nations", "Rugby World Cup",
 	"All Blacks", "Springboks", "World Rugby", "Premiership Rugby",
 	"Super Rugby", "Heineken", "Champions Cup",
+	"AiBlockchain", "Silver Curve Games", "VideoGamesLoveYou",
+	"Rugby Rivals", "RUGBY RIVALS",
 ]
 
 const TOURNAMENTS := ["Continental Cup", "Southern Championship", "Harbor Shield"]
@@ -138,8 +140,8 @@ static func all_game_strings() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	out.append_array(TOURNAMENTS)
 	out.append_array(OPPONENT_CLUBS)
-	out.append("Silver Curve RFC")
-	out.append("Rugby Rivals")
+	out.append(Branding.DEFAULT_CLUB)
+	out.append(Branding.APP_NAME)
 	out.append("Continental Cup")
 	out.append("Southern Championship")
 	out.append("Women's")
@@ -150,8 +152,8 @@ static func all_game_strings() -> PackedStringArray:
 	out.append("Kick for Territory")
 	out.append("Forward Drive")
 	out.append("Clean Strike")
-	out.append("Silver Curve Games")
-	out.append("AiBlockchain")
+	out.append("Offline")
+	out.append("No ads")
 	for pool in [female_pool(), male_pool()]:
 		for p in pool:
 			out.append(str(p["name"]))

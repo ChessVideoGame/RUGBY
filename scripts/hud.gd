@@ -4,7 +4,7 @@ extends CanvasLayer
 ## Bold sporty scoreboard, clock, stamina, player badge, overlays.
 
 var engine: MatchEngine
-var home_club: String = "Silver Curve RFC"
+var home_club: String = Branding.DEFAULT_CLUB
 var away_club: String = "Harbor Hawks"
 
 var _root: Control

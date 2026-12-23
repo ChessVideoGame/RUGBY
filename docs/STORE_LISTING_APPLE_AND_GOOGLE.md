@@ -1,4 +1,4 @@
-# Rugby Rivals — store listing copy
+# RUGBY RAGE — store listing copy
 
 Ready-to-paste fields for App Store Connect and Google Play Console.
 
@@ -12,9 +12,9 @@ Orientation: landscape (matches `project.godot` viewport 1280×720 and sensor-la
 
 | Field | Value |
 | --- | --- |
-| App name | Rugby Rivals |
-| iOS bundle ID | `com.silvercurvegames.rugbyrivals` |
-| Android package | `com.rugbyrivals.lol.rugbyrivals` |
+| App name | RUGBY RAGE |
+| iOS bundle ID | `com.rugbyrage.game` |
+| Android package | `com.rugbyrage.game` |
 | Version | 1.0.0 |
 | iOS build | 1 |
 | Android version code | 1 |
@@ -28,7 +28,7 @@ Orientation: landscape (matches `project.godot` viewport 1280×720 and sensor-la
 **Name** (30 max)
 
 ```
-Rugby Rivals
+RUGBY RAGE
 ```
 
 **Subtitle** (30 max)
@@ -46,7 +46,7 @@ Build a fictional club, pick a Women's, Men's, or Mixed squad, call the next pla
 **Description**
 
 ```
-Rugby Rivals is pick-up-and-play club rugby built for a short session.
+RUGBY RAGE is pick-up-and-play club rugby built for a short session.
 
 Build your club. Choose a Women's, Men's, or Mixed squad of original fictional athletes. Kick off, call the next phase, and fight for every metre.
 
@@ -99,7 +99,7 @@ Replace `[SUPPORT_EMAIL]` in `docs/privacy-policy.html` before you publish that 
 **Copyright**
 
 ```
-2026 Rugby Rivals
+2026 RUGBY RAGE
 ```
 
 **Age rating questionnaire (target 4+)**
@@ -134,7 +134,7 @@ If App Store Connect offers a newer age-rating form, keep every mature-content q
 
 - Uses non-exempt encryption: **No**
 - The iOS export preset sets `ITSAppUsesNonExemptEncryption` to false
-- Rugby Rivals v1 has no custom cryptography and no in-game networking
+- RUGBY RAGE v1 has no custom cryptography and no in-game networking
 
 **Content rights / advertising identifier**
 
@@ -148,7 +148,7 @@ If App Store Connect offers a newer age-rating form, keep every mature-content q
 **App name** (30 max)
 
 ```
-Rugby Rivals
+RUGBY RAGE
 ```
 
 **Short description** (80 max)
@@ -160,7 +160,7 @@ Build a fictional club and play punchy 3–5 minute rugby matches.
 **Full description**
 
 ```
-Rugby Rivals is pick-up-and-play club rugby built for a short session.
+RUGBY RAGE is pick-up-and-play club rugby built for a short session.
 
 Build your club. Choose a Women's, Men's, or Mixed squad of original fictional athletes. Kick off, call the next phase, and fight for every metre.
 

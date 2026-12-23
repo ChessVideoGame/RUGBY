@@ -1,16 +1,15 @@
-# Rugby Rivals — Game Design Document (v1)
+# RUGBY RAGE — Game Design Document (v1.0.0)
 
 **Status:** Internal / draft  
 **Engine:** Godot 4 (GDScript)  
 **Platforms:** Mobile-first (touch) with desktop mouse/keyboard playtest  
-**Publishers (metadata only):** Silver Curve Games (iOS / Amazon) · AiBlockchain (Google Play)  
-**Monetization (v1):** None — no accounts, no ads, no IAP
+**Monetization (v1):** Paid offline game — no accounts, no ads, no IAP
 
 ---
 
 ## 1. High concept
 
-Rugby Rivals is a pick-up-and-play 2D rugby match game. You coach and control an original fictional club through a short, punchy 3–5 minute match against an AI opponent. Play calls, phase attack, tackles, rucks, scrums, and lineouts sit on a readable top-down / angled pitch built for phones and for quick desktop playtests.
+RUGBY RAGE is a pick-up-and-play 2D rugby match game. You coach and control an original fictional club through a short, punchy 3–5 minute match against a computer opponent. Play calls, phase attack, tackles, rucks, scrums, and lineouts sit on a readable top-down / angled pitch built for phones and for quick desktop playtests.
 
 The fantasy is club rugby with personality: build a kit, pick a Women's, Men's, or Mixed squad of fictional athletes, call the next phase, and finish tries under a ticking clock.
 
@@ -22,7 +21,7 @@ The fantasy is club rugby with personality: build a kit, pick a Women's, Men's, 
 2. **Readable on a phone.** Bold HUD, large play-call buttons, swipe and tap verbs, and distinct player silhouettes.
 3. **Everyone on the pitch.** Female and male fictional players, selectable as Women's, Men's, or Mixed squads.
 4. **Original world only.** Fictional clubs, athletes, crests, and tournaments. No real leagues, federations, athletes, or trademarked competition names.
-5. **Draft-safe v1.** Local save only. No accounts, ads, or purchases.
+5. **Offline v1.** Local save only. No accounts, ads, or purchases.
 
 ---
 
@@ -38,7 +37,7 @@ The fantasy is club rugby with personality: build a kit, pick a Women's, Men's, 
 
 | Club | Style |
 | --- | --- |
-| Silver Curve RFC | Player club (Club Builder default) |
+| Rage RFC | Player club (Club Builder default) |
 | Harbor Hawks | Wide-running backs |
 | Ironwood United | Heavy forward pack |
 | Coastal Comets | Kick-and-chase |
@@ -80,13 +79,13 @@ Each player has **Speed**, **Strength**, **Handling**, and **Kicking** (roughly 
 
 ### Visual identity
 
-Female and male players use distinct original silhouettes, hairstyles, and kit styling so squad mode is readable at a glance. Sprites are original 2D transparent art. The pipeline accepts drop-in Nano Banana 3 sprite sheets without changing gameplay code.
+Female and male players use distinct original silhouettes, hairstyles, and kit styling so squad mode is readable at a glance. Sprites are original 2D transparent art. The pipeline accepts drop-in sprite sheets without changing gameplay code.
 
 ---
 
 ## 5. Club Builder
 
-Local-only customization saved under `user://`:
+Local-only customization saved under `user://rugby_rage_save.json`:
 
 - Club name
 - Primary / secondary / accent kit colors
@@ -112,7 +111,7 @@ After kickoff (and after most phase resets) the attacking side calls one of four
 | **Kick for Territory** | Fly-half or fullback kicks for field position |
 | **Forward Drive** | Pick-and-go, crash ball, recycle quickly |
 
-The AI calls its own plays and adapts: kick when pinned, spread when ahead in space, drive when close to the line.
+The computer opponent calls its own plays and adapts: kick when pinned, spread when ahead in space, drive when close to the line.
 
 ### 6.2 Phase play
 
@@ -150,7 +149,7 @@ A completed tackle (or a held-up carry) forms a **ruck**.
 
 ### 6.4 Scrum
 
-Awarded for a knock-on or similar stoppage. Rhythm swipe/tap indicator: hit the push windows to shove the opposing pack. The AI contests with its own timing.
+Awarded for a knock-on or similar stoppage. Rhythm swipe/tap indicator: hit the push windows to shove the opposing pack. The computer opponent contests with its own timing.
 
 ### 6.5 Lineout
 
@@ -173,9 +172,9 @@ Awarded when the ball goes into touch. The hooker throws; tap when the ball ente
 
 ---
 
-## 7. AI opponent
+## 7. Computer opponent
 
-The opposing club is a full AI team. It:
+The opposing club is a full computer-controlled team. It:
 
 - Calls plays and attacks with passes, sprints, and kicks
 - Defends, switches pressure, and dive-tackles
@@ -199,7 +198,7 @@ Sporty, high-contrast HUD:
 
 Pitch: green field, white markings (try lines, 22 m, halfway), simple posts, ball shadow. Camera follows the ball with a slight angled top-down read.
 
-Responsive layout for portrait and landscape. Desktop window is a playtest stand-in for a phone.
+Landscape layout for phones and tablets. Desktop window is a playtest stand-in.
 
 ---
 
@@ -231,16 +230,17 @@ Pause returns to a simple overlay (resume / quit to menu). Mute is available in 
 
 - Godot 4, GDScript, Compatibility renderer for mobile reach
 - Autoloads: `AudioManager`, `HapticsManager`, `GameState`
-- Modular scripts: match engine, player entity, AI, ruck, set pieces, roster, club builder, HUD
+- Modular scripts: match engine, player entity, computer opponent, ruck, set pieces, roster, club builder, HUD
 - Original transparent PNG/SVG-style assets in `assets/`
-- Local save: `user://club_profile.json`
+- Local save: `user://rugby_rage_save.json`
+- Provisional application id: `com.rugbyrage.game` (swap with `branding/app_id.txt` and `tools/apply_app_id.py`)
 - Headless verification: `godot --headless --path . --script tests/run_tests.gd`
 
 ---
 
 ## 12. v1 scope fence
 
-**In v1:** one exhibition match vs AI, Club Builder, three squad modes, set pieces, scoring, HUD, audio/haptics hooks, original roster.
+**In v1:** one exhibition match vs a computer opponent, Club Builder, three squad modes, set pieces, scoring, HUD, audio/haptics hooks, original roster.
 
 **Out of v1:** online multiplayer, accounts, ads, IAP, licensed kits, real competitions, career meta beyond local club identity, narrative campaign.
 
@@ -250,4 +250,4 @@ Pause returns to a simple overlay (resume / quit to menu). Mute is available in 
 
 ## 13. Success for v1
 
-A new player can build a club, pick Women's / Men's / Mixed, finish a 3–5 minute match against the AI, score or concede tries, hear the whistle, and feel a tackle pulse on a phone — with the headless test script exiting clean.
+A new player can build a club, pick Women's / Men's / Mixed, finish a 3–5 minute match against the computer opponent, score or concede tries, hear the whistle, and feel a tackle pulse on a phone — with the headless test script exiting clean.

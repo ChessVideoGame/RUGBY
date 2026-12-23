@@ -1,15 +1,16 @@
-# Rugby Rivals (v1)
+# RUGBY RAGE (v1.0.0)
 
 Internal draft. Godot 4 (GDScript) mobile-first rugby match game with desktop playtest controls.
 
 - Original fictional clubs and players (Women's, Men's, and Mixed squads)
-- 3–5 minute match vs AI, set pieces, scoring, HUD
-- Local Club Builder (`user://`) — no accounts, ads, or IAP
-- Publisher metadata: Silver Curve Games (iOS/Amazon) / AiBlockchain (Google Play)
+- 3–5 minute match vs a computer opponent, set pieces, scoring, HUD
+- Local Club Builder (`user://rugby_rage_save.json`) — no accounts, ads, or IAP
+- Offline paid game
+- Provisional application id: `com.rugbyrage.game`
 
 ## Run
 
-Open the project in Godot 4.4+ or:
+Open the project in Godot 4.8+ or:
 
 ```bash
 godot --path .
@@ -21,9 +22,18 @@ godot --path .
 godot --headless --path . --script tests/run_tests.gd
 ```
 
+## Swap the application id
+
+Until the final Bundle ID arrives, both stores use `com.rugbyrage.game`. Change it in one step:
+
+```bash
+echo com.example.finalid > branding/app_id.txt
+python3 tools/apply_app_id.py
+```
+
 ## Store packaging (internal)
 
-Export presets, icons, privacy policy, listing copy, and Mac upload steps:
+Export presets, icons, privacy policy, listing copy, and upload steps:
 
 - `export_presets.cfg`
 - `assets/store/`
@@ -41,4 +51,4 @@ python3 tools/generate_icons.py
 
 Internal/draft only. Do not publish, submit, or deploy without explicit owner OK.
 
-See `AGENTS.md` and `docs/GDD_RUGBY_RIVALS.md`.
+See `AGENTS.md` and `docs/GDD_RUGBY_RAGE.md`.

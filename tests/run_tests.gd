@@ -11,13 +11,14 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	print("Rugby Rivals v1 — headless tests")
+	print("RUGBY RAGE v1.0.0 — headless tests")
 	_test_scenes_and_autoloads()
+	_test_branding()
 	_test_roster_and_ip()
 	_test_match_loop()
 	_test_ruck()
 	_test_set_pieces()
-	_test_ai()
+	_test_cpu_opponent()
 	_test_club_audio_haptics()
 	print("Passed: %d   Failed: %d" % [_passed, _failed])
 	quit(0 if _failed == 0 else 1)
@@ -50,6 +51,7 @@ func _test_scenes_and_autoloads() -> void:
 		"res://scripts/match_scene.gd",
 		"res://scripts/club_builder_ui.gd",
 		"res://scripts/match_select.gd",
+		"res://scripts/branding.gd",
 	]
 	for path in scripts:
 		var res: Resource = load(path)
@@ -88,6 +90,30 @@ func _test_scenes_and_autoloads() -> void:
 	_ok(state != null, "GameState in tree")
 
 
+func _test_branding() -> void:
+	print("[brand] RUGBY RAGE identity")
+	_ok(str(ProjectSettings.get_setting("application/config/name")) == "RUGBY RAGE", "project name RUGBY RAGE")
+	_ok(str(ProjectSettings.get_setting("application/config/version")) == "1.0.0", "project version 1.0.0")
+	_ok(Branding.APP_NAME == "RUGBY RAGE", "branding app name")
+	_ok(Branding.BUNDLE_ID == "com.rugbyrage.game", "provisional bundle id")
+	_ok(Branding.SAVE_PATH == "user://rugby_rage_save.json", "save path")
+	_ok(ClubBuilder.SAVE_PATH == "user://rugby_rage_save.json", "club builder save path")
+	_ok(ClubBuilder.new().club_name == "Rage RFC", "default club Rage RFC")
+	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
+	_ok(presets.find('application/bundle_identifier="com.rugbyrage.game"') != -1, "iOS bundle id")
+	_ok(presets.find('package/unique_name="com.rugbyrage.game"') != -1, "Android package id")
+	_ok(presets.find('package/name="RUGBY RAGE"') != -1, "Android app label")
+	_ok(presets.find('version/name="1.0.0"') != -1, "Android versionName")
+	_ok(presets.find("version/code=1") != -1, "Android versionCode")
+	_ok(presets.find('gradle_build/min_sdk="24"') != -1, "Android minSdk 24")
+	_ok(presets.find('gradle_build/target_sdk="36"') != -1, "Android targetSdk 36")
+	_ok(presets.find("architectures/arm64-v8a=true") != -1, "Android arm64-v8a")
+	_ok(presets.find("architectures/armeabi-v7a=false") != -1, "Android armeabi-v7a off")
+	_ok(presets.find('keystore/release=""') != -1, "release keystore path blank")
+	_ok(presets.find('keystore/release_user=""') != -1, "release keystore user blank")
+	_ok(presets.find('keystore/release_password=""') != -1, "release keystore password blank")
+
+
 func _test_roster_and_ip() -> void:
 	print("[2] Roster & IP scan")
 	var women := RosterData.build_squad("womens")
@@ -119,9 +145,13 @@ func _test_roster_and_ip() -> void:
 		"res://scripts/club_builder.gd",
 		"res://scripts/main_menu.gd",
 		"res://scripts/hud.gd",
-		"res://docs/GDD_RUGBY_RIVALS.md",
+		"res://docs/GDD_RUGBY_RAGE.md",
 		"res://docs/STORE_LISTING_APPLE_AND_GOOGLE.md",
+		"res://docs/PRIVACY_POLICY.md",
+		"res://docs/privacy-policy.html",
 		"res://README.md",
+		"res://export_presets.cfg",
+		"res://project.godot",
 	]
 	for path in scan_paths:
 		if not FileAccess.file_exists(path):
@@ -134,8 +164,11 @@ func _test_roster_and_ip() -> void:
 			text = text.replace("Six Nations", "").replace("Rugby World Cup", "").replace("All Blacks", "")
 			text = text.replace("Springboks", "").replace("World Rugby", "").replace("Premiership Rugby", "")
 			text = text.replace("Super Rugby", "").replace("Heineken", "").replace("Champions Cup", "")
+			text = text.replace("AiBlockchain", "").replace("Silver Curve Games", "").replace("VideoGamesLoveYou", "")
+			text = text.replace("Rugby Rivals", "").replace("RUGBY RIVALS", "")
 		var found := RosterData.find_forbidden_term(text)
 		_ok(found == "", "IP scan %s" % path)
+		_ok(_brand_clean(text), "brand scan %s" % path)
 
 
 func _test_match_loop() -> void:
@@ -261,41 +294,42 @@ func _test_set_pieces() -> void:
 	engine.queue_free()
 
 
-func _test_ai() -> void:
-	print("[6] AI opponent")
+func _test_cpu_opponent() -> void:
+	print("[6] Computer opponent")
 	var engine := MatchEngine.new()
 	root.add_child(engine)
 	engine.configure({"match_seconds": 180, "ai_level": 0.7})
 	engine.start_match()
 	engine.debug_give_possession("away")
 	var play := engine.ai.choose_play(engine)
-	_ok(play in ["pod_attack", "wide_spread", "kick_territory", "forward_drive"], "AI chooses a legal play")
+	_ok(play in ["pod_attack", "wide_spread", "kick_territory", "forward_drive"], "computer opponent chooses a legal play")
 	var before: Vector2 = engine.away_players[9]["pos"]
 	engine.ai.apply_movement(engine, 0.25)
 	var after: Vector2 = engine.away_players[9]["pos"]
-	_ok(before.distance_to(after) > 0.01, "AI movement updates positions")
+	_ok(before.distance_to(after) > 0.01, "computer opponent movement updates positions")
 	var decision := engine.ai.update(engine, 1.0)
-	_ok(decision.has("type"), "AI decision has type")
+	_ok(decision.has("type"), "computer opponent decision has type")
 	engine.update(0.2)
-	_ok(engine.away_players.size() == 15, "AI side still XV after update")
+	_ok(engine.away_players.size() == 15, "computer side still XV after update")
 	engine.queue_free()
 
 
 func _test_club_audio_haptics() -> void:
 	print("[7] Club Builder, audio, haptics")
 	var club := ClubBuilder.new()
-	club.club_name = "Silver Curve RFC"
+	club.club_name = "Rage RFC"
 	club.set_colors(Color(0.1, 0.2, 0.5), Color.WHITE, Color(0.9, 0.7, 0.2))
 	club.crest = "chevron"
 	club.squad_mode = "womens"
 	club.match_seconds = 180
-	var path := "user://club_profile_test.json"
+	var path := "user://rugby_rage_save_test.json"
 	_ok(club.save_local(path), "club save")
 	var loaded := ClubBuilder.new()
 	_ok(loaded.load_local(path), "club load")
 	_ok(loaded.crest == "chevron", "crest persisted")
 	_ok(loaded.squad_mode == "womens", "squad mode persisted")
-	_ok(loaded.club_name == "Silver Curve RFC", "club name persisted")
+	_ok(loaded.club_name == "Rage RFC", "club name persisted")
+	_ok(ClubBuilder.SAVE_PATH.ends_with("rugby_rage_save.json"), "default save uses rugby_rage_save.json")
 
 	var audio := root.get_node_or_null("AudioManager")
 	if audio == null:
@@ -321,3 +355,16 @@ func _test_club_audio_haptics() -> void:
 	haptics.pulse_penalty()
 	haptics.vibrate(10)
 	_ok(true, "haptics hooks safe in headless")
+
+
+func _brand_clean(text: String) -> bool:
+	var banned := [
+		"AiBlockchain", "Silver Curve Games", "Silver Curve", "VideoGamesLoveYou",
+		"Rugby Rivals", "RUGBY RIVALS", "RugbyRivals",
+	]
+	for term in banned:
+		if text.find(term) != -1:
+			return false
+	var re := RegEx.new()
+	re.compile("\\bAI\\b")
+	return re.search(text) == null
