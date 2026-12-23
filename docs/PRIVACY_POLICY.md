@@ -1,15 +1,13 @@
-# Rugby Rivals Privacy Policy
+# RUGBY RAGE Privacy Policy
 
 **Effective date:** 22 December 2026  
-**App:** Rugby Rivals (version 1.0.0)  
-**iOS publisher:** Silver Curve Games  
-**Google Play publisher:** AiBlockchain
+**App:** RUGBY RAGE (version 1.0.0)
 
-This policy describes how Rugby Rivals handles information on iPhone, iPad, and Android devices.
+This policy describes how RUGBY RAGE handles information on iPhone, iPad, and Android devices.
 
 ## Summary
 
-Rugby Rivals version 1.0.0:
+RUGBY RAGE version 1.0.0:
 
 - Collects **no personal data**
 - Requires **no account** and **no sign-in**
@@ -33,7 +31,7 @@ The game does not create a user profile on our servers. There is no online multi
 
 ## Information stored on your device
 
-Club Builder and match preferences stay on the device in local app storage (`user://`). That local file can include:
+Club Builder and match preferences stay on the device in local app storage (`user://rugby_rage_save.json`). That local file can include:
 
 - Club name
 - Kit colors
@@ -42,23 +40,23 @@ Club Builder and match preferences stay on the device in local app storage (`use
 - Match length
 - Mute preference
 
-This information never leaves the device through Rugby Rivals. Uninstalling the app removes the local file, subject to your operating system's backup settings. Android backup is disabled for this app.
+This information never leaves the device through RUGBY RAGE. Uninstalling the app removes the local file, subject to your operating system's backup settings. Android backup is disabled for this app.
 
 ## Permissions
 
-Rugby Rivals version 1.0.0 does not request camera, microphone, photo library, location, contacts, or tracking permission.
+RUGBY RAGE version 1.0.0 does not request camera, microphone, photo library, location, contacts, or tracking permission.
 
 On devices that support it, the game may trigger a short vibration for tackles, tries, and set-piece timing. Vibration stays on the device and is not used to identify you.
 
 ## Children
 
-Rugby Rivals is a sports game with original fictional clubs and players. It does not collect personal information from anyone, including children.
+RUGBY RAGE is a sports game with original fictional clubs and players. It does not collect personal information from anyone, including children.
 
 ## Third parties
 
 Version 1.0.0 does not embed advertising, analytics, social login, or payment SDKs.
 
-Apple, Google, and your device maker may process limited technical data under their own policies when you download or update the app from their stores. That processing is controlled by those platforms, not by Rugby Rivals.
+Apple, Google, and your device maker may process limited technical data under their own policies when you download or update the app from their stores. That processing is controlled by those platforms, not by RUGBY RAGE.
 
 ## Changes
 

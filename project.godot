@@ -10,11 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Rugby Rivals"
-config/description="Original fictional rugby matches. Internal draft only."
+config/name="RUGBY RAGE"
+config/description="Original fictional rugby matches. Offline paid game."
 config/version="1.0.0"
 run/main_scene="res://scenes/main_menu.tscn"
-config/features=PackedStringArray("4.4", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://assets/ui/icon.png"
 
 [autoload]
@@ -95,3 +95,4 @@ theme/custom="res://assets/ui/theme.tres"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

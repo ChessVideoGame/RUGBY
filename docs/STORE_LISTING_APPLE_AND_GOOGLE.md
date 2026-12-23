@@ -1,4 +1,4 @@
-# Rugby Rivals — store listing copy
+# RUGBY RAGE — store listing copy
 
 Ready-to-paste fields for App Store Connect and Google Play Console.
 
@@ -12,14 +12,18 @@ Orientation: landscape (matches `project.godot` viewport 1280×720 and sensor-la
 
 | Field | Value |
 | --- | --- |
-| App name | Rugby Rivals |
-| iOS bundle ID | `com.silvercurvegames.rugbyrivals` |
-| Android package | `com.rugbyrivals.lol.rugbyrivals` |
+| App name | RUGBY RAGE |
+| iOS bundle ID | `com.rugbyrage.lol.rugbyrage` |
+| Android package | `com.rugbyrage.lol.rugbyrage` |
+| Apple ID | `6851390153` |
+| SKU | `2026RUGBYRAGE` |
 | Version | 1.0.0 |
 | iOS build | 1 |
 | Android version code | 1 |
 | Category | Games → Sports |
 | Primary language | English (U.S.) |
+| Website | `https://rugbyrage.lol/` |
+| Privacy policy | `https://rugbyrage.lol/privacy-policy` |
 
 ---
 
@@ -28,7 +32,7 @@ Orientation: landscape (matches `project.godot` viewport 1280×720 and sensor-la
 **Name** (30 max)
 
 ```
-Rugby Rivals
+RUGBY RAGE
 ```
 
 **Subtitle** (30 max)
@@ -46,7 +50,7 @@ Build a fictional club, pick a Women's, Men's, or Mixed squad, call the next pla
 **Description**
 
 ```
-Rugby Rivals is pick-up-and-play club rugby built for a short session.
+RUGBY RAGE is pick-up-and-play club rugby built for a short session.
 
 Build your club. Choose a Women's, Men's, or Mixed squad of original fictional athletes. Kick off, call the next phase, and fight for every metre.
 
@@ -82,16 +86,14 @@ First release. Build a club and play a short rugby match.
 
 **Support URL / Marketing URL**
 
-Use the hosted privacy page for Support URL if you do not have a separate site:
-
 ```
-https://chessvideogame.github.io/RUGBY/privacy-policy.html
+https://rugbyrage.lol/
 ```
 
 **Privacy Policy URL**
 
 ```
-https://chessvideogame.github.io/RUGBY/privacy-policy.html
+https://rugbyrage.lol/privacy-policy
 ```
 
 Replace `[SUPPORT_EMAIL]` in `docs/privacy-policy.html` before you publish that page.
@@ -99,7 +101,7 @@ Replace `[SUPPORT_EMAIL]` in `docs/privacy-policy.html` before you publish that 
 **Copyright**
 
 ```
-2026 Rugby Rivals
+2026 RUGBY RAGE
 ```
 
 **Age rating questionnaire (target 4+)**
@@ -128,13 +130,13 @@ If App Store Connect offers a newer age-rating form, keep every mature-content q
 
 - Data Not Collected
 - Tracking: No
-- Privacy Policy URL: the hosted `privacy-policy.html` page
+- Privacy Policy URL: `https://rugbyrage.lol/privacy-policy`
 
 **Export compliance**
 
 - Uses non-exempt encryption: **No**
 - The iOS export preset sets `ITSAppUsesNonExemptEncryption` to false
-- Rugby Rivals v1 has no custom cryptography and no in-game networking
+- RUGBY RAGE v1 has no custom cryptography and no in-game networking
 
 **Content rights / advertising identifier**
 
@@ -148,7 +150,7 @@ If App Store Connect offers a newer age-rating form, keep every mature-content q
 **App name** (30 max)
 
 ```
-Rugby Rivals
+RUGBY RAGE
 ```
 
 **Short description** (80 max)
@@ -160,7 +162,7 @@ Build a fictional club and play punchy 3–5 minute rugby matches.
 **Full description**
 
 ```
-Rugby Rivals is pick-up-and-play club rugby built for a short session.
+RUGBY RAGE is pick-up-and-play club rugby built for a short session.
 
 Build your club. Choose a Women's, Men's, or Mixed squad of original fictional athletes. Kick off, call the next phase, and fight for every metre.
 
@@ -199,7 +201,8 @@ Original fictional clubs and players only. Landscape play on phones and tablets.
 **Contact details**
 
 - Email: `[SUPPORT_EMAIL]`
-- Privacy policy: `https://chessvideogame.github.io/RUGBY/privacy-policy.html`
+- Website: `https://rugbyrage.lol/`
+- Privacy policy: `https://rugbyrage.lol/privacy-policy`
 
 **Data safety**
 

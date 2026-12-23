@@ -6,6 +6,7 @@
 *.ipa
 *.zip
 build/
+android/
 
 # Signing secrets — never commit
 *.keystore

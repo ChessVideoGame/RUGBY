@@ -3,11 +3,11 @@ extends RefCounted
 
 ## Local club identity. Saved under user:// — no account required.
 
-const SAVE_PATH := "user://club_profile.json"
+const SAVE_PATH := Branding.SAVE_PATH
 const CREST_STYLES := ["shield", "circle", "chevron", "star"]
 const SQUAD_MODES := ["womens", "mens", "mixed"]
 
-var club_name: String = "Silver Curve RFC"
+var club_name: String = Branding.DEFAULT_CLUB
 var primary: Color = Color(0.07, 0.44, 0.28)
 var secondary: Color = Color(0.96, 0.96, 0.97)
 var accent: Color = Color(0.91, 0.69, 0.25)
@@ -19,7 +19,7 @@ var opponent: String = "Harbor Hawks"
 
 static func default_profile() -> Dictionary:
 	return {
-		"club_name": "Silver Curve RFC",
+		"club_name": Branding.DEFAULT_CLUB,
 		"primary": "#127048",
 		"secondary": "#F4F4F8",
 		"accent": "#E8B040",
@@ -111,7 +111,7 @@ func squad_label() -> String:
 func _sanitize_name(raw: String) -> String:
 	var cleaned := raw.strip_edges()
 	if cleaned.is_empty():
-		return "Silver Curve RFC"
+		return Branding.DEFAULT_CLUB
 	if RosterData.find_forbidden_term(cleaned) != "":
-		return "Silver Curve RFC"
+		return Branding.DEFAULT_CLUB
 	return cleaned.substr(0, 28)

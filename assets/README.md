@@ -1,10 +1,10 @@
-# Rugby Rivals assets
+# RUGBY RAGE assets
 
 Original 2D transparent sprites, UI, crests, and procedural WAV SFX for v1. The game runs out of the box with these files.
 
-## Nano Banana 3 drop-in
+## Sprite drop-in
 
-If you later generate transparent 2D sprites or UI with Nano Banana 3, keep the same filenames and approximate canvas sizes so scenes keep working:
+If you later replace transparent 2D sprites or UI, keep the same filenames and approximate canvas sizes so scenes keep working:
 
 | File | Size | Notes |
 | --- | --- | --- |

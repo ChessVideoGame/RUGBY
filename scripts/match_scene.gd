@@ -1,6 +1,6 @@
 extends Node2D
 
-## Playable match: pitch, 30 athletes, touch/mouse/keyboard, AI opponent.
+## Playable match: pitch, 30 athletes, touch/mouse/keyboard, computer opponent.
 
 var engine: MatchEngine
 var hud: MatchHUD

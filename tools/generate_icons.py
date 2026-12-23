@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Rugby Rivals store icons from the 1024×1024 master.
+"""Generate RUGBY RAGE store icons from the 1024×1024 master.
 
 Default workflow (owner edits the master, then regenerates every size):
 
@@ -81,7 +81,7 @@ def lerp(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[in
 
 
 def draw_master(size: int = 1024) -> Image.Image:
-    """Original full-bleed Rugby Rivals icon. RGB, no alpha."""
+    """Original full-bleed RUGBY RAGE icon. RGB, no alpha."""
     img = Image.new("RGB", (size, size), BG_DEEP)
     px = img.load()
     cx = cy = size / 2
@@ -157,7 +157,7 @@ def draw_master(size: int = 1024) -> Image.Image:
     rr_font = font(int(size * 0.16))
     title_font = font(int(size * 0.075))
     draw.text((size // 2, int(size * 0.18)), "RR", font=rr_font, fill=WHITE, anchor="mm")
-    draw.text((size // 2, int(size * 0.84)), "RIVALS", font=title_font, fill=GOLD, anchor="mm")
+    draw.text((size // 2, int(size * 0.84)), "RAGE", font=title_font, fill=GOLD, anchor="mm")
     return img
 
 
@@ -254,7 +254,7 @@ def draw_feature_graphic(master: Image.Image) -> Image.Image:
     img.paste(icon, (56, 90))
 
     draw = ImageDraw.Draw(img)
-    draw.text((420, 168), "RUGBY RIVALS", font=font(58), fill=WHITE, anchor="lm")
+    draw.text((420, 168), "RUGBY RAGE", font=font(58), fill=WHITE, anchor="lm")
     draw.text((420, 248), "Women's  ·  Men's  ·  Mixed", font=font(30), fill=GOLD, anchor="lm")
     draw.text((420, 314), "Call the play. Win the ruck. Score.", font=font(26), fill=CREAM, anchor="lm")
     return img
@@ -285,7 +285,7 @@ def generate_from_master(master: Image.Image, rebuild_feature: bool) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Regenerate Rugby Rivals store icons.")
+    parser = argparse.ArgumentParser(description="Regenerate RUGBY RAGE store icons.")
     parser.add_argument(
         "--redraw-master",
         action="store_true",

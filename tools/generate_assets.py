@@ -162,7 +162,7 @@ def draw_icon() -> Image.Image:
     d.arc((70, 100, 186, 156), 200, 340, fill=(255, 230, 200, 255), width=6)
     d.line((128, 96, 128, 160), fill=(255, 236, 210, 255), width=5)
     d.text((128, 48), "RR", font=font(42), fill=(244, 244, 248, 255), anchor="mm")
-    d.text((128, 204), "RIVALS", font=font(28), fill=(244, 244, 248, 255), anchor="mm")
+    d.text((128, 204), "RAGE", font=font(28), fill=(244, 244, 248, 255), anchor="mm")
     return img
 
 

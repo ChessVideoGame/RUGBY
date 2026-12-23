@@ -52,7 +52,7 @@ var set_pieces: SetPieces = SetPieces.new()
 var ai: AIController = AIController.new()
 var home_squad_mode: String = "mixed"
 var away_squad_mode: String = "mixed"
-var home_club: String = "Silver Curve RFC"
+var home_club: String = Branding.DEFAULT_CLUB
 var away_club: String = "Harbor Hawks"
 
 
@@ -181,7 +181,7 @@ func update(delta: float) -> void:
 		set_pieces.tick_lineout(delta)
 	elif state == State.OPEN_PLAY:
 		_tick_open_play(delta)
-	# AI always thinks.
+	# Computer opponent always thinks.
 	var decision := ai.update(self, delta)
 	if possession == "away":
 		_apply_ai_decision(decision)
@@ -208,7 +208,7 @@ func _tick_open_play(delta: float) -> void:
 		speed *= 1.12
 	if clean_strike_bonus:
 		speed *= 1.18
-	# Player-controlled home carrier drifts forward; AI movement handles away.
+	# Player-controlled home carrier drifts forward; computer movement handles away.
 	if possession == "home":
 		var pos: Vector2 = carrier["pos"]
 		pos.x += dir * speed * delta
@@ -470,7 +470,7 @@ func award_try(team: String) -> void:
 	_set_state(State.CONVERSION)
 	_log("TRY — %s" % team)
 	if team == "away":
-		# AI conversion resolved shortly by match scene / auto.
+		# Computer conversion resolved shortly by match scene / auto.
 		pass
 
 
