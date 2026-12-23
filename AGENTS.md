@@ -11,7 +11,7 @@ Internal/draft project rules for RUGBY RAGE (v1.0.0). Follow these on every chan
 
 - **Original 2D transparent sprites & UI** (clean original procedural/SVG/PNG 2D assets included so v1 runs out of the box).
 - **Original fictional teams and players only** (featuring **both female and male rugby players**, selectable as Men's, Women's, or Mixed squads in Club Builder & Match Select).
-- Game title **RUGBY RAGE**. Provisional application id `com.rugbyrage.game` until the owner sends the final Bundle ID.
+- Game title **RUGBY RAGE**. Application id `com.rugbyrage.lol.rugbyrage`. Website `https://rugbyrage.lol/`. Privacy policy `https://rugbyrage.lol/privacy-policy`.
 - **Zero real leagues, athletes, or trademarked words.** Use original fictional tournament names like "Continental Cup" or "Southern Championship".
 - Do not put publisher-account names, real-world competition names, or real athlete names in UI, titles, metadata, comments, icons, or store copy.
 

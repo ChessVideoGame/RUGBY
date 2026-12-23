@@ -6,7 +6,9 @@ Internal draft. Godot 4 (GDScript) mobile-first rugby match game with desktop pl
 - 3–5 minute match vs a computer opponent, set pieces, scoring, HUD
 - Local Club Builder (`user://rugby_rage_save.json`) — no accounts, ads, or IAP
 - Offline paid game
-- Provisional application id: `com.rugbyrage.game`
+- Application id: `com.rugbyrage.lol.rugbyrage`
+- Website: `https://rugbyrage.lol/`
+- Privacy policy: `https://rugbyrage.lol/privacy-policy`
 
 ## Run
 
@@ -24,7 +26,7 @@ godot --headless --path . --script tests/run_tests.gd
 
 ## Swap the application id
 
-Until the final Bundle ID arrives, both stores use `com.rugbyrage.game`. Change it in one step:
+Both stores use `com.rugbyrage.lol.rugbyrage`. Change it in one step if needed:
 
 ```bash
 echo com.example.finalid > branding/app_id.txt

@@ -1,1 +1,1 @@
-com.rugbyrage.game
+com.rugbyrage.lol.rugbyrage

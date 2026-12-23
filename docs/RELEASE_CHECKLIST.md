@@ -76,7 +76,7 @@ Project icon wiring: `project.godot` → `config/icon="res://assets/ui/icon.png"
 1. Enroll at [developer.apple.com](https://developer.apple.com).
 2. Copy the 10-character **Team ID** (Membership details).
 3. In Xcode: **Settings → Accounts** and sign in.
-4. Create the App ID `com.rugbyrage.game` if Xcode does not create it automatically.
+4. Create the App ID `com.rugbyrage.lol.rugbyrage` if Xcode does not create it automatically.
 5. In App Store Connect, create the app **RUGBY RAGE** with that bundle ID.
 
 ### Plug in the Team ID
@@ -94,7 +94,7 @@ Godot refuses to export iOS while Team ID is empty.
 ### Export
 
 1. **Project → Export → iOS**.
-2. Confirm Bundle Identifier `com.rugbyrage.game`.
+2. Confirm Bundle Identifier `com.rugbyrage.lol.rugbyrage`.
 3. Confirm Short Version `1.0.0` and Version/Build `1` (Godot **Version** maps to Xcode **Build** / `CFBundleVersion`; **Short Version** maps to Xcode **Version**).
 4. Export to `build/ios/RugbyRage.xcodeproj` (Export Project).
 5. Open `build/ios/RugbyRage.xcodeproj` in Xcode.
@@ -136,7 +136,7 @@ Store the keystore and passwords in a password manager. Losing them blocks updat
 2. Godot **Editor → Editor Settings → Export → Android**: set SDK path, debug keystore (Godot can create one), and `jarsigner` / `adb` if asked.
 3. **Project → Install Android Build Template** (required because the preset uses Gradle + AAB).
 4. **Project → Export → Android**:
-   - Unique Name: `com.rugbyrage.game`
+   - Unique Name: `com.rugbyrage.lol.rugbyrage`
    - Export Format: Android App Bundle
    - Use Gradle Build: On
    - Version Code `1`, Version Name `1.0.0`
@@ -157,7 +157,7 @@ export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="YOUR_PASSWORD"
 ### Play Console
 
 1. Create the app **RUGBY RAGE**.
-2. Package name is provisionally `com.rugbyrage.game`. Swap it in one step with `branding/app_id.txt` and `python3 tools/apply_app_id.py` when the final Bundle ID arrives.
+2. Package name is `com.rugbyrage.lol.rugbyrage`. Swap it in one step with `branding/app_id.txt` and `python3 tools/apply_app_id.py` if it ever needs to change.
 3. Upload `RugbyRage.aab` to Internal testing first.
 4. Paste listing copy from `docs/STORE_LISTING_APPLE_AND_GOOGLE.md`.
 5. Upload `assets/store/android_play_icon_512.png` and `assets/store/google_play_feature_graphic_1024x500.png`.
@@ -166,25 +166,25 @@ export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="YOUR_PASSWORD"
 
 ---
 
-## 5. Host the privacy policy
+## 5. Privacy policy and website
 
 1. Replace `[SUPPORT_EMAIL]` in:
    - `docs/privacy-policy.html`
    - `docs/PRIVACY_POLICY.md`
-2. Commit and push that edit to `main` only after owner OK.
-3. GitHub → repo **Settings → Pages**:
-   - Source: Deploy from a branch
-   - Branch: `main`
-   - Folder: `/docs`
-4. After Pages publishes, open:
+2. Host the policy at:
 
 ```
-https://chessvideogame.github.io/RUGBY/privacy-policy.html
+https://rugbyrage.lol/privacy-policy
 ```
 
-5. Paste that URL into App Store Connect and Google Play Console.
+3. Use the marketing site:
 
-If you do not want GitHub Pages, host `docs/privacy-policy.html` on any public HTTPS URL and paste that URL instead.
+```
+https://rugbyrage.lol/
+```
+
+4. Paste those URLs into App Store Connect and Google Play Console.
+5. Apple ID: `6851390153`. SKU: `2026RUGBYRAGE`.
 
 ---
 

@@ -233,7 +233,9 @@ Pause returns to a simple overlay (resume / quit to menu). Mute is available in 
 - Modular scripts: match engine, player entity, computer opponent, ruck, set pieces, roster, club builder, HUD
 - Original transparent PNG/SVG-style assets in `assets/`
 - Local save: `user://rugby_rage_save.json`
-- Provisional application id: `com.rugbyrage.game` (swap with `branding/app_id.txt` and `tools/apply_app_id.py`)
+- Application id: `com.rugbyrage.lol.rugbyrage` (swap with `branding/app_id.txt` and `tools/apply_app_id.py`)
+- Website: `https://rugbyrage.lol/`
+- Privacy policy: `https://rugbyrage.lol/privacy-policy`
 - Headless verification: `godot --headless --path . --script tests/run_tests.gd`
 
 ---

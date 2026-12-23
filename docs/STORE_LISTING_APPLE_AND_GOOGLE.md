@@ -13,13 +13,17 @@ Orientation: landscape (matches `project.godot` viewport 1280×720 and sensor-la
 | Field | Value |
 | --- | --- |
 | App name | RUGBY RAGE |
-| iOS bundle ID | `com.rugbyrage.game` |
-| Android package | `com.rugbyrage.game` |
+| iOS bundle ID | `com.rugbyrage.lol.rugbyrage` |
+| Android package | `com.rugbyrage.lol.rugbyrage` |
+| Apple ID | `6851390153` |
+| SKU | `2026RUGBYRAGE` |
 | Version | 1.0.0 |
 | iOS build | 1 |
 | Android version code | 1 |
 | Category | Games → Sports |
 | Primary language | English (U.S.) |
+| Website | `https://rugbyrage.lol/` |
+| Privacy policy | `https://rugbyrage.lol/privacy-policy` |
 
 ---
 
@@ -82,16 +86,14 @@ First release. Build a club and play a short rugby match.
 
 **Support URL / Marketing URL**
 
-Use the hosted privacy page for Support URL if you do not have a separate site:
-
 ```
-https://chessvideogame.github.io/RUGBY/privacy-policy.html
+https://rugbyrage.lol/
 ```
 
 **Privacy Policy URL**
 
 ```
-https://chessvideogame.github.io/RUGBY/privacy-policy.html
+https://rugbyrage.lol/privacy-policy
 ```
 
 Replace `[SUPPORT_EMAIL]` in `docs/privacy-policy.html` before you publish that page.
@@ -128,7 +130,7 @@ If App Store Connect offers a newer age-rating form, keep every mature-content q
 
 - Data Not Collected
 - Tracking: No
-- Privacy Policy URL: the hosted `privacy-policy.html` page
+- Privacy Policy URL: `https://rugbyrage.lol/privacy-policy`
 
 **Export compliance**
 
@@ -199,7 +201,8 @@ Original fictional clubs and players only. Landscape play on phones and tablets.
 **Contact details**
 
 - Email: `[SUPPORT_EMAIL]`
-- Privacy policy: `https://chessvideogame.github.io/RUGBY/privacy-policy.html`
+- Website: `https://rugbyrage.lol/`
+- Privacy policy: `https://rugbyrage.lol/privacy-policy`
 
 **Data safety**
 
